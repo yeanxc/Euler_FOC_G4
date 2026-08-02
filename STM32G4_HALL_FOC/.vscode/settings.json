@@ -1,0 +1,13 @@
+{
+    "files.associations": {
+        "uart_comm_func.h": "c",
+        "main.h": "c",
+        "foc_model.h": "c",
+        "motor_control.h": "c",
+        "hall_speed_pos_fdbk.h": "c",
+        "stm32g4xx_hal.h": "c",
+        "stm32g4xx_it.h": "c",
+        "motor_struct.h": "c",
+        "gpio.h": "c"
+    }
+}

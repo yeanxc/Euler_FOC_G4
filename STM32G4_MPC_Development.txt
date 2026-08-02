@@ -1,0 +1,28 @@
+1.FOC框架下，重写MBD代码，增强可读性
+	a.明确转速PI环，及PI参数：
+		①转速环路仅有P，I未生效
+		②电流MATLAB参考了MCSDK的id符号，添加了负号后id相同，iq也相同
+		③输出的Vd和Vq均差别较大，且q轴PI饱和Tiq.out为上限值
+		④d轴KI乘之后需要floorf取整，而后计算的Vd才与原代码相同【why】
+	b.改写电流环路，规范相同PI接口？【To do】
+	c.SVPWM
+
+2.Performance Test【√】
+	a. 默认systick频率为160M，tick=6.25ns，RVR为160k，中断频率为1k，1000μs
+	b.TIM1模块默认时钟为160MHz, 上下计数ARR=8k，触发频率10k，100μs
+	c. TIM4 Hall采样时钟分频为50，模块时钟为3.2MHz，1200rpm时对应120Hz中断频率
+	d.-O0下FOC 10k中断执行时间约2100，对应13.125μs；-O1约1550，约9.68μs
+	e. 改为170MHz之后，tick=5.8823529ns，-O1 FOC代码执行时间约为1530周期，约9μs
+	f. 系统频率变量SystemCoreClock 
+	
+2.移植MPC代码————500rpm转起来即可
+	a.基础MPC代码
+	b.参考MATLAB，优化计算量
+
+3.优化MPC性能————提升THD？高转速
+	a.10kHz中断负载率
+	b.提升至20kHz控制频率
+
+4.Sensor-Less
+	a.龙伯格STO
+	b.磁链及Others

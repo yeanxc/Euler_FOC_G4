@@ -1,0 +1,6 @@
+{
+	"files.associations": {
+		"mc_math.h": "c",
+		"mc_type.h": "c"
+	}
+}
